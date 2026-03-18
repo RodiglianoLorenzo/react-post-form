@@ -3,14 +3,33 @@ import { useState } from "react"
 export default function AppMain() {
 
     const [formData, setFormData] = useState({
-        name: '',
+        author: '',
         title: '',
-        description: '',
-        updates: false
+        body: '',
+        public: false
     })
 
     const handleSubmite = async (e) => {
         e.preventDefault();
+
+        try {
+            const response = await fetch(
+                'https://67c5b4f3351c081993fb1ab6.mockapi.io/api/posts',
+                {
+                    method: 'POST',
+                    headers: { 'Content-type': 'application/json' },
+                    body: JSON.stringify(formData)
+                }
+            )
+
+            const data = await response.json()
+
+            console.log("Post creato:", data)
+
+        } catch (error) {
+            console.error("Error", error)
+        }
+
     }
 
     function handleInputSubmite(e) {
@@ -27,10 +46,10 @@ export default function AppMain() {
                     <label >Autore: </label>
                     <input
                         type="text"
-                        name="name"
+                        name="author"
                         className="form-control"
                         required
-                        value={formData.name}
+                        value={formData.author}
                         onChange={handleInputSubmite}
                     />
                 </div>
@@ -50,11 +69,11 @@ export default function AppMain() {
                 <div>
                     <label>Content: </label>
                     <textarea
-                        name="description"
+                        name="body"
                         className="form-control"
                         rows="4"
                         required
-                        value={formData.description}
+                        value={formData.body}
                         onChange={handleInputSubmite}
                     />
                 </div>
@@ -62,9 +81,9 @@ export default function AppMain() {
                 <div>
                     <input
                         type="checkbox"
-                        name="updates"
+                        name="public"
                         id="updates"
-                        checked={formData.updates}
+                        checked={formData.public}
                         onChange={handleInputSubmite}
                     />
                     <label>Did u wonna render public you Content</label>
